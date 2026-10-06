@@ -101,6 +101,10 @@ export default function Hero() {
               <img
                 src="/fotoAdzril.jpeg"
                 alt="Adzril Ilham Ramadhan"
+                width={208}
+                height={277}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover object-center rounded-2xl border-2 border-[#0F172A]/15 shadow-xl"
               />
             </div>
@@ -169,6 +173,10 @@ export default function Hero() {
               <img
                 src="/fotoAdzril.jpeg"
                 alt="Adzril Ilham Ramadhan"
+                width={380}
+                height={507}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover object-center rounded-3xl border-2 border-[#0F172A]/15 shadow-2xl transition-transform duration-500 hover:scale-[1.01]"
               />
             </div>

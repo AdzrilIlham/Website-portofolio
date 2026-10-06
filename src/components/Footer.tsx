@@ -60,8 +60,14 @@ export default function Footer() {
     setStatus('loading');
     setErrorMessage('');
 
-    const accessKey =
-      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '3e2eda37-04a4-4e51-98f7-95d64efb3b0a';
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus('error');
+      setErrorMessage(
+        'Layanan formulir sedang tidak tersedia (access key belum diset). Silakan hubungi langsung via email adzril774@gmail.com.'
+      );
+      return;
+    }
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -122,23 +128,23 @@ export default function Footer() {
           >
             <div>
               <h2 className="text-3xl font-bold mb-4 text-[#E8E8E8]">Let's Connect</h2>
-              <p className="text-[#E8E8E8]/75 max-w-md leading-relaxed">
+              <p className="text-[#E8E8E8]/90 max-w-md leading-relaxed">
                 I am currently seeking an internship opportunity to deliver impactful, scalable technical solutions. Feel free to reach out.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#E8E8E8]/70">Contact Info</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#E8E8E8]/90">Contact Info</h3>
               <a 
                 href="mailto:adzril774@gmail.com" 
-                className="flex items-center gap-4 text-[#E8E8E8]/85 hover:text-white transition-colors group w-fit"
+                className="flex items-center gap-4 text-[#E8E8E8] hover:text-white transition-colors group w-fit"
               >
                 <div className="p-3 bg-white/10 rounded-xl group-hover:bg-[#E8E8E8] group-hover:text-[#1351AA] transition-colors">
                   <Mail size={20} />
                 </div>
                 adzril774@gmail.com
               </a>
-              <div className="flex items-center gap-4 text-[#E8E8E8]/85 group">
+              <div className="flex items-center gap-4 text-[#E8E8E8] group">
                 <div className="p-3 bg-white/10 rounded-xl">
                   <MapPin size={20} />
                 </div>
@@ -147,7 +153,7 @@ export default function Footer() {
             </div>
 
             <div className="pt-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#E8E8E8]/70 mb-3">Social Profiles</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#E8E8E8]/90 mb-3">Social Profiles</h3>
               <div className="flex gap-3">
                 <a
                   href="https://github.com/AdzrilIlham"
@@ -262,7 +268,7 @@ export default function Footer() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/80 mb-2">
+                    <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/95 mb-2">
                       Name
                     </label>
                     <input
@@ -277,7 +283,7 @@ export default function Footer() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/80 mb-2">
+                    <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/95 mb-2">
                       Email
                     </label>
                     <input
@@ -294,7 +300,7 @@ export default function Footer() {
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/80 mb-2">
+                  <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/95 mb-2">
                     Subject
                   </label>
                   <input
@@ -310,7 +316,7 @@ export default function Footer() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/80 mb-2">
+                  <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-[#E8E8E8]/95 mb-2">
                     Message
                   </label>
                   <textarea
@@ -354,7 +360,7 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#E8E8E8]/60"
+          className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#E8E8E8]/90"
         >
           <p>© {new Date().getFullYear()} Adzril Ilham Ramadhan. All rights reserved.</p>
           <p className="flex items-center gap-1">

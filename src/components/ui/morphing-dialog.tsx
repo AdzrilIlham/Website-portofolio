@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { X, ExternalLink } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -157,27 +157,66 @@ const emptySubscribe = () => () => {};
 
 export function MorphingDialog() {
   const [activeItem, setActiveItem] = useState<ProjectItem | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
 
-  // Body scroll lock & ESC key listener
+  const handleOpen = (item: ProjectItem, e: React.SyntheticEvent) => {
+    triggerRef.current = e.currentTarget as HTMLElement;
+    setActiveItem(item);
+  };
+
+  const handleClose = () => {
+    setActiveItem(null);
+    if (triggerRef.current) {
+      triggerRef.current.focus();
+    }
+  };
+
+  // Body scroll lock, ESC key, and focus trap
   useEffect(() => {
     if (!activeItem) return;
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    // Focus close button on mount
+    const timer = setTimeout(() => {
+      const closeBtn = modalRef.current?.querySelector<HTMLButtonElement>('button[aria-label="Close modal"]');
+      closeBtn?.focus();
+    }, 50);
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setActiveItem(null);
+        handleClose();
+        return;
+      }
+
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      clearTimeout(timer);
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -193,11 +232,14 @@ export function MorphingDialog() {
             layoutId={`card-${item.id}`}
             role="button"
             tabIndex={0}
-            onClick={() => setActiveItem(item)}
+            aria-haspopup="dialog"
+            aria-expanded={activeItem?.id === item.id}
+            aria-label={`Lihat detail proyek ${item.title}`}
+            onClick={(e) => handleOpen(item, e)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setActiveItem(item);
+                handleOpen(item, e);
               }
             }}
             transition={{ type: "spring", stiffness: 350, damping: 30 }}
@@ -212,6 +254,8 @@ export function MorphingDialog() {
                 <img
                   alt={item.title}
                   src={item.image}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="h-full w-full object-contain object-center pointer-events-none select-none group-hover:scale-[1.02] transition-transform duration-500"
                 />
@@ -256,12 +300,16 @@ export function MorphingDialog() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22, ease: "easeInOut" }}
-                  onClick={() => setActiveItem(null)}
+                  onClick={handleClose}
                   className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
                 />
 
                 {/* Expanded Modal Card */}
                 <motion.div
+                  ref={modalRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby={`modal-title-${activeItem.id}`}
                   layoutId={`card-${activeItem.id}`}
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   className="relative z-10 w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-white border border-slate-200 text-[#0F172A] shadow-2xl overflow-hidden"
@@ -297,7 +345,7 @@ export function MorphingDialog() {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveItem(null);
+                        handleClose();
                       }}
                       aria-label="Close modal"
                       className="absolute right-4 top-4 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/20 flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer active:scale-90"
@@ -316,6 +364,7 @@ export function MorphingDialog() {
                   >
                     <div>
                       <motion.h2
+                        id={`modal-title-${activeItem.id}`}
                         layoutId={`title-${activeItem.id}`}
                         className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F172A] tracking-tight"
                       >
@@ -377,6 +426,8 @@ export function MorphingDialog() {
                                 <img
                                   src={screen.image}
                                   alt={screen.title}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="w-full h-full object-contain object-center group-hover/screen:scale-[1.02] transition-transform duration-500"
                                 />
                                 <div className="absolute top-2.5 left-2.5">

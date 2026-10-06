@@ -13,7 +13,7 @@ export default function Projects() {
           className="mb-12"
         >
           <h2 className="text-4xl font-bold text-[#E8E8E8] mb-4">Featured Projects</h2>
-          <p className="text-lg text-[#E8E8E8]/75 max-w-2xl leading-relaxed">
+          <p className="text-lg text-[#E8E8E8]/90 max-w-2xl leading-relaxed">
             A selection of my recent academic and personal projects that showcase my technical abilities and problem-solving approach. Click any card to explore the full case study.
           </p>
         </motion.div>

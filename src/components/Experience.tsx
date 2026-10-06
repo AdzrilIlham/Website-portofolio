@@ -461,6 +461,8 @@ export default function Experience() {
                     <img
                       src="/icons/upi.png"
                       alt="Universitas Pendidikan Indonesia"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -786,6 +788,8 @@ export default function Experience() {
                                     <img
                                       src="/icons/himarpl.png"
                                       alt="HIMA RPL UPI"
+                                      loading="lazy"
+                                      decoding="async"
                                       className="w-full h-full object-contain pointer-events-none"
                                     />
                                   </div>
@@ -897,6 +901,8 @@ export default function Experience() {
                       <img
                         src={selectedCert.image}
                         alt={selectedCert.title}
+                        loading="lazy"
+                        decoding="async"
                         className="max-w-full max-h-[66vh] sm:max-h-[72vh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none mx-auto block"
                         style={{
                           maxHeight: 'min(72vh, 760px)',
