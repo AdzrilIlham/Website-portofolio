@@ -105,6 +105,8 @@ export function NavBar({ items, className }: NavBarProps) {
             <a
               key={item.name}
               href={item.url}
+              aria-label={item.name}
+              aria-current={isActive ? "location" : undefined}
               onClick={(e) => handleNavClick(e, item.url, item.name)}
               className={cn(
                 "relative flex items-center justify-center cursor-pointer text-xs sm:text-sm font-semibold p-3 sm:px-3 sm:py-2 md:px-5 md:py-2 rounded-full transition-colors duration-200 select-none touch-manipulation min-w-[48px] min-h-[48px] sm:min-w-0 sm:min-h-0",
@@ -114,7 +116,7 @@ export function NavBar({ items, className }: NavBarProps) {
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
               <span className="hidden md:inline">{item.name}</span>
-              <span className="md:hidden">
+              <span className="md:hidden" aria-hidden="true">
                 <Icon size={23} strokeWidth={2.3} />
               </span>
               {isActive && (

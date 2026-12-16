@@ -128,13 +128,13 @@ const FOLDERS: ProjectFolder[] = [
       "bg-white/20 text-white border-white/30 group-hover:bg-white/30",
     clayWatermarkColor: "rgba(255, 255, 255, 0.22)",
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "Laravel & React", src: "/icons/react.svg", bg: "#0F172A" },
     ],
     previews: [
-      { title: "CleanWash Mitra", image: "/cleanwash2.png" },
-      { title: "CleanWash", image: "/cleanwash.png" },
-      { title: "ToDoo: Task App", image: "/todoo.png" },
+      { title: "CleanWash Mitra", image: "/cleanwash2.webp" },
+      { title: "CleanWash", image: "/cleanwash.webp" },
+      { title: "ToDoo: Task App", image: "/todoo.webp" },
     ],
   },
   {
@@ -159,13 +159,13 @@ const FOLDERS: ProjectFolder[] = [
       "bg-white/20 text-white border-white/30 group-hover:bg-white/30",
     clayWatermarkColor: "rgba(255, 255, 255, 0.22)",
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "UPI Academic", src: "/icons/upi.png", bg: "#FFFFFF" },
     ],
     previews: [
-      { title: "Admin Analytics", image: "/LP2.png" },
-      { title: "LaporJurnal", image: "/LP1.png" },
-      { title: "Validator Queue", image: "/LP4.png" },
+      { title: "Admin Analytics", image: "/LP2.webp" },
+      { title: "LaporJurnal", image: "/LP1.webp" },
+      { title: "Validator Queue", image: "/LP4.webp" },
     ],
   },
   {
@@ -190,13 +190,13 @@ const FOLDERS: ProjectFolder[] = [
       "bg-white/20 text-white border-white/30 group-hover:bg-white/30",
     clayWatermarkColor: "rgba(255, 255, 255, 0.24)",
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "Java OOP", src: "/icons/java.svg", bg: "#FFFFFF" },
       { name: "UPI Academic", src: "/icons/upi.png", bg: "#FFFFFF" },
     ],
     previews: [
       { title: "Java OOP", icon: "/icons/java.svg", bg: "#FFF7ED" },
-      { title: "Smart Parking System", image: "/parking.png" },
+      { title: "Smart Parking System", image: "/parking.webp" },
       { title: "NetBeans GUI", icon: "/icons/netbeans.svg", bg: "#EFF6FF" },
     ],
   },
@@ -212,7 +212,7 @@ const PROJECTS: ProjectItem[] = [
     year: "2025",
     updatedLabel: "2025",
     stackGroup: "Python",
-    image: "/LP1.png",
+    image: "/LP1.webp",
     description:
       "Platform sistem informasi berbasis Python untuk mengidentifikasi, melaporkan, serta menelaah indikasi praktik jurnal ilmiah predator dan jurnal kloning (hijacked journal) melalui Web GUI Modern dan Interactive CLI.",
     technologies: [
@@ -230,7 +230,7 @@ const PROJECTS: ProjectItem[] = [
       { name: "GitHub", icon: "/icons/github.svg", bg: "#FFFFFF" },
     ],
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "UPI", src: "/icons/upi.png", bg: "#FFFFFF" },
     ],
     features: [
@@ -245,32 +245,32 @@ const PROJECTS: ProjectItem[] = [
       {
         title: "Dasbor Administrator: Ringkasan Analitik & Metrik Sistem",
         badge: "Admin",
-        image: "/LP2.png",
+        image: "/LP2.webp",
       },
       {
         title: "Dasbor Administrator: Manajemen Seluruh Berkas Laporan Jurnal",
         badge: "Admin",
-        image: "/LP3.png",
+        image: "/LP3.webp",
       },
       {
         title: "Dasbor Validator: Antrean Klaim Berkas Laporan Jurnal Masuk",
         badge: "Validator",
-        image: "/LP4.png",
+        image: "/LP4.webp",
       },
       {
         title: "Dasbor Validator: Antarmuka Evaluasi & Kurasi Integritas Ilmiah",
         badge: "Validator",
-        image: "/LP5.png",
+        image: "/LP5.webp",
       },
       {
         title: "Dasbor Pengguna: Pelacakan Status Riwayat Laporan Saya",
         badge: "User",
-        image: "/LP6.png",
+        image: "/LP6.webp",
       },
       {
         title: "Dasbor Pengguna: Formulir Pengajuan Laporan Jurnal (Opsi Anonim)",
         badge: "User",
-        image: "/LP7.png",
+        image: "/LP7.webp",
       },
     ],
     githubUrl: "https://github.com/AdzrilIlham/LaporJurnal",
@@ -285,7 +285,7 @@ const PROJECTS: ProjectItem[] = [
     year: "2025",
     updatedLabel: "2025",
     stackGroup: "Laravel",
-    image: "/cleanwash.png",
+    image: "/cleanwash.webp",
     description:
       "Platform On-Demand Laundry Marketplace yang menghubungkan pelanggan dengan mitra jasa laundry lokal terpercaya secara real-time.",
     technologies: [
@@ -301,7 +301,7 @@ const PROJECTS: ProjectItem[] = [
       { name: "MySQL", icon: "/icons/mysql.svg", bg: "#FFFFFF" },
     ],
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "UPI", src: "/icons/upi.png", bg: "#FFFFFF" },
     ],
     features: [
@@ -314,12 +314,12 @@ const PROJECTS: ProjectItem[] = [
       {
         title: "Tampilan Dashboard Mitra Laundry",
         badge: "Mitra",
-        image: "/cleanwash2.png",
+        image: "/cleanwash2.webp",
       },
       {
         title: "Tampilan Dashboard Admin Sistem",
         badge: "Admin",
-        image: "/cleanwash3.png",
+        image: "/cleanwash3.webp",
       },
     ],
     githubUrl: "https://github.com/AdzrilIlham",
@@ -334,7 +334,7 @@ const PROJECTS: ProjectItem[] = [
     year: "2024",
     updatedLabel: "2024",
     stackGroup: "Java",
-    image: "/parking.png",
+    image: "/parking.webp",
     description:
       "Interactive desktop parking management system utilizing core Object-Oriented Programming (OOP) principles for automated vehicle management.",
     technologies: ["Java", "OOP Architecture", "Swing GUI", "Design Patterns"],
@@ -344,7 +344,7 @@ const PROJECTS: ProjectItem[] = [
       { name: "GitHub", icon: "/icons/github.svg", bg: "#FFFFFF" },
     ],
     avatars: [
-      { name: "Adzril Ilham", src: "/fotoAdzril.jpeg" },
+      { name: "Adzril Ilham", src: "/fotoAdzril.webp" },
       { name: "UPI", src: "/icons/upi.png", bg: "#FFFFFF" },
     ],
     features: [
@@ -365,7 +365,7 @@ const PROJECTS: ProjectItem[] = [
     year: "2025",
     updatedLabel: "2025",
     stackGroup: "React",
-    image: "/todoo.png",
+    image: "/todoo.webp",
     description:
       "Aplikasi manajemen tugas produktivitas harian yang terstruktur, cepat, dan efisien dengan antarmuka minimalis dan state terorganisir.",
     technologies: [
@@ -380,7 +380,7 @@ const PROJECTS: ProjectItem[] = [
       { name: "TypeScript", icon: "/icons/typescript.svg", bg: "#1351AA" },
       { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg", bg: "#1E293B" },
     ],
-    avatars: [{ name: "Adzril Ilham", src: "/fotoAdzril.jpeg" }],
+    avatars: [{ name: "Adzril Ilham", src: "/fotoAdzril.webp" }],
     features: [
       "Manajemen tugas berbasis prioritas, kategori proyek, dan tenggat waktu.",
       "Filter cerdas dan pencarian instan tanpa lag.",

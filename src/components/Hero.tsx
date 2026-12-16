@@ -54,7 +54,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 pb-16 lg:pb-0 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-14 sm:pt-20 pb-12 sm:pb-24 lg:pb-0 overflow-hidden">
       <div className="container px-6 mx-auto md:px-12">
         <motion.div
           variants={containerVariants}
@@ -99,7 +99,7 @@ export default function Hero() {
           >
             <div className="relative w-44 sm:w-52 aspect-[3/4]">
               <img
-                src="/fotoAdzril.jpeg"
+                src="/fotoAdzril.webp"
                 alt="Adzril Ilham Ramadhan"
                 width={208}
                 height={277}
@@ -170,7 +170,7 @@ export default function Hero() {
           >
             <div className="relative w-full max-w-[380px] xl:max-w-[420px] aspect-[3/4]">
               <img
-                src="/fotoAdzril.jpeg"
+                src="/fotoAdzril.webp"
                 alt="Adzril Ilham Ramadhan"
                 width={380}
                 height={507}

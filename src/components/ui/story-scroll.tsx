@@ -33,7 +33,7 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
       <div
         data-flow-inner
         className={cx(
-          'flow-art-container relative flex min-h-screen w-full flex-col justify-between overflow-x-clip',
+          'flow-art-container relative flex min-h-screen w-full flex-col justify-between overflow-x-clip pb-24 sm:pb-0',
           !isFirstSection &&
             'rounded-t-[2rem] sm:rounded-t-[2.75rem] md:rounded-t-[3.5rem] shadow-[0_-14px_40px_rgba(7,26,64,0.16)]',
         )}

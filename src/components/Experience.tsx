@@ -46,7 +46,7 @@ const certificates: Certificate[] = [
     category: 'Data Analytics',
     description:
       'Mastered the end-to-end data analytics ecosystem, data roles, lifecycle workflows, and foundational methodologies for turning raw data into business insights.',
-    image: '/certificates/cert-ibm-intro-data-analytics.jpg',
+    image: '/certificates/cert-ibm-intro-data-analytics.webp',
     skills: ['Data Analytics', 'Data Ecosystem', 'Data Lifecycle', 'Business Insights'],
     credentialId: 'G5YVG7CK53SD',
     verifyUrl: 'https://coursera.org/verify/G5YVG7CK53SD',
@@ -61,7 +61,7 @@ const certificates: Certificate[] = [
     category: 'Spreadsheets',
     description:
       'Applied spreadsheet data wrangling, cleaning, filtering, lookup formulas, and PivotTables in Microsoft Excel to structure analytical datasets.',
-    image: '/certificates/cert-ibm-excel-basics.jpg',
+    image: '/certificates/cert-ibm-excel-basics.webp',
     skills: ['Microsoft Excel', 'Data Cleaning', 'PivotTables', 'Data Wrangling'],
     credentialId: '4VS5WEDUDNHI',
     verifyUrl: 'https://coursera.org/verify/4VS5WEDUDNHI',
@@ -76,7 +76,7 @@ const certificates: Certificate[] = [
     category: 'Visualization',
     description:
       'Designed interactive KPI dashboards, visual storytelling charts, and executive reporting views using Excel and IBM Cognos Analytics.',
-    image: '/certificates/cert-ibm-data-viz-cognos.jpg',
+    image: '/certificates/cert-ibm-data-viz-cognos.webp',
     skills: ['IBM Cognos', 'Data Visualization', 'KPI Dashboards', 'Data Storytelling'],
     credentialId: 'H2IZ4A9XOCMA',
     verifyUrl: 'https://coursera.org/verify/H2IZ4A9XOCMA',
@@ -91,7 +91,7 @@ const certificates: Certificate[] = [
     category: 'Python & AI',
     description:
       'Built strong Python programming proficiency with Pandas, NumPy, REST APIs, and web scraping pipelines tailored for data science workflows.',
-    image: '/certificates/cert-ibm-python-ds-ai.jpg',
+    image: '/certificates/cert-ibm-python-ds-ai.webp',
     skills: ['Python', 'Pandas & NumPy', 'REST APIs', 'Web Scraping'],
     credentialId: '5GYHM9RNZERG',
     verifyUrl: 'https://coursera.org/verify/5GYHM9RNZERG',
@@ -106,7 +106,7 @@ const certificates: Certificate[] = [
     category: 'Data Project',
     description:
       'Completed a hands-on Python data science capstone extracting financial datasets, transforming time-series records, and visualizing analytical dashboards.',
-    image: '/certificates/cert-ibm-python-project-ds.jpg',
+    image: '/certificates/cert-ibm-python-project-ds.webp',
     skills: ['Python Capstone', 'Data Extraction', 'Jupyter Notebook', 'Plotly'],
     credentialId: '79OGCVBA8VJY',
     verifyUrl: 'https://coursera.org/verify/79OGCVBA8VJY',
@@ -121,7 +121,7 @@ const certificates: Certificate[] = [
     category: 'SQL & Databases',
     description:
       'Wrote relational SQL queries, joins, aggregations, and subqueries integrated directly with Python notebooks to analyze real-world databases.',
-    image: '/certificates/cert-ibm-sql-data-science.jpg',
+    image: '/certificates/cert-ibm-sql-data-science.webp',
     skills: ['SQL', 'Relational DB', 'Python DB-API', 'Query Optimization'],
     credentialId: 'TACEB1GGNWZ9',
     verifyUrl: 'https://coursera.org/verify/TACEB1GGNWZ9',
@@ -191,7 +191,7 @@ const certificates: Certificate[] = [
     category: 'Leadership',
     description:
       'Led the Logistics Division for the 6th Software Engineering Anniversary at UPI Kampus Cibiru, coordinating equipment procurement and venue readiness.',
-    image: '/certificates/cert-dies-natalis-rpl.jpg',
+    image: '/certificates/cert-dies-natalis-rpl.webp',
     skills: ['Leadership', 'Logistics Ops', 'Event Management', 'Team Coordination'],
     credentialId: 'T-343/C1/H.RPL/2025',
   },
@@ -205,7 +205,7 @@ const certificates: Certificate[] = [
     category: 'Leadership',
     description:
       'Served on the Event Division for RPL Goes to School 2025 outreach program, orchestrating rundowns, interactive sessions, and audience engagement.',
-    image: '/certificates/cert-rpl-gts-2025.jpg',
+    image: '/certificates/cert-rpl-gts-2025.webp',
     skills: ['Event Planning', 'Public Speaking', 'Outreach', 'Collaboration'],
     credentialId: 'T-594/C1/H.RPL/2025',
   },
@@ -252,7 +252,7 @@ const education: EducationItem[] = [
       'Analytical Problem Solving',
       'Scientific Reasoning',
     ],
-    logo: '/icons/sman10.png',
+    logo: '/icons/sman10.webp',
     theme: 'cream',
     tabAlign: 'left',
   },
@@ -270,7 +270,7 @@ const education: EducationItem[] = [
       'Web Application Development',
       'Data Structures & Algorithms',
     ],
-    logo: '/icons/upi.png',
+    logo: '/icons/upi.webp',
     theme: 'blue',
     tabAlign: 'right',
   },
@@ -1469,7 +1469,7 @@ export default function Experience() {
                                 {exp.id === 'hima' && (
                                   <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-slate-200 bg-white shadow-xs flex items-center justify-center p-1 overflow-hidden">
                                     <img
-                                      src="/icons/himarpl.png"
+                                      src="/icons/himarpl.webp"
                                       alt="HIMA RPL UPI"
                                       loading="lazy"
                                       decoding="async"

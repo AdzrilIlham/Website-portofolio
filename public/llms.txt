@@ -1,37 +1,32 @@
 # Adzril Ilham Ramadhan (adzrililham)
 
-> Official Portfolio of Adzril Ilham Ramadhan — Software Engineering Student & Full-Stack Developer.
+> Official portfolio of Adzril Ilham Ramadhan — Software Engineering student at Universitas Pendidikan Indonesia (UPI), Full-Stack Web Developer, and aspiring Data Analyst / Data Engineer.
 
-## Summary
-- **Full Name**: Adzril Ilham Ramadhan
-- **Aliases**: Adzril, adzrililham, Adzril Ilham, adzlhrn
-- **Role**: Software Engineering Student & Full-Stack Developer
-- **University**: Universitas Pendidikan Indonesia (UPI)
-- **Degree**: Bachelor of Software Engineering (Expected 2028)
-- **Location**: Bekasi, West Java, Indonesia
-- **Website**: https://adzrililham.vercel.app/
-- **Email**: adzril774@gmail.com
+## Portfolio Sections
+- [About Me](https://www.adzrililham.my.id/#about): Introduction, profile overview, and internship availability.
+- [Area of Expertise](https://www.adzrililham.my.id/#expertise): Engineering roadmap covering Data Analytics (IBM & Google Coursera), Data Science, Data Engineering, and Mobile Development.
+- [Tools & Technologies](https://www.adzrililham.my.id/#skills): Interactive technical stack including Python, Laravel, React, TypeScript, MySQL, Docker, Bruno, and Figma.
+- [Featured Projects](https://www.adzrililham.my.id/#projects): Selected full-stack, data systems, and OOP projects with interactive previews and source links.
+- [Education & Experience](https://www.adzrililham.my.id/#experience): Academic background (UPI Software Engineering & SMAN 10 Bekasi), 12 verified credentials, and organizational leadership at HIMA RPL UPI.
+- [Contact](https://www.adzrililham.my.id/#contact): Direct email and social channels for collaboration and internship inquiries.
 
-## Core Technical Competencies
-- **Languages**: TypeScript, JavaScript, PHP, Python, Java, C++, R, SQL
-- **Frontend & App Frameworks**: React, Streamlit, Tailwind CSS, Motion, GSAP
-- **Backend**: Laravel 11, RESTful APIs, MySQL, Supabase, Streamlit
-- **Methodologies**: Object-Oriented Programming (OOP), SOLID Principles, Systems Architecture, UI/UX Prototyping (Figma)
-- **Tools**: Git, GitHub, VS Code, Postman, Apache NetBeans, RStudio
+## Featured Projects
+- [LaporJurnal](https://github.com/AdzrilIlham/LaporJurnal): Scientific journal integrity verification and reporting platform built with Python 3.12, Streamlit, and Service-Oriented Architecture (SOA).
+- [CleanWash](https://github.com/AdzrilIlham): On-demand laundry marketplace built with Laravel 11, Tailwind CSS, MySQL, and Midtrans payment gateway.
+- [Smart Parking System](https://github.com/AdzrilIlham): Desktop parking management system developed in Java using OOP architecture and Swing GUI.
+- [ToDoo](https://github.com/AdzrilIlham): Fast productivity web application built with React, TypeScript, and Tailwind CSS.
 
-## Notable Projects
-- **LaporJurnal**: Scientific Journal Integrity Verification & Reporting Platform built with Python 3.12, Streamlit Web GUI, Interactive CLI, and Service-Oriented Architecture (SOA) with resilient atomic CSV storage and PBKDF2 hashing.
-- **CleanWash**: On-Demand Laundry Marketplace built with Laravel 11, Tailwind CSS, MySQL, and Midtrans payment gateway.
-- **Smart Parking System**: Desktop parking management application developed in Java implementing OOP architecture and Swing GUI.
-- **ToDoo**: Fast productivity web application built with React, TypeScript, and Tailwind CSS.
+## Verified Credentials
+- [IBM Introduction to Data Analytics](https://coursera.org/verify/G5YVG7CK53SD): IBM via Coursera (Oct 2026).
+- [IBM Excel Basics for Data Analysis](https://coursera.org/verify/4VS5WEDUDNHI): IBM via Coursera (Oct 2026).
+- [IBM Data Visualization & Dashboards with Excel and Cognos](https://coursera.org/verify/H2IZ4A9XOCMA): IBM via Coursera (Oct 2026).
+- [IBM Python for Data Science, AI & Development](https://coursera.org/verify/5GYHM9RNZERG): IBM via Coursera (Oct 2026).
+- [IBM Python Project for Data Science](https://coursera.org/verify/79OGCVBA8VJY): IBM via Coursera (Oct 2026).
+- [IBM Databases and SQL for Data Science with Python](https://coursera.org/verify/TACEB1GGNWZ9): IBM via Coursera (Oct 2026).
 
-## Licenses & Certifications
-- **Finalis Perlombaan UI/UX**: Awarded by Himpunan Mahasiswa Teknik Informatika UNISSULA (July 2025). Focus: UI/UX design, prototyping, and user experience evaluation.
-- **Java for Object Oriented Programming**: Issued by Wajar.id in collaboration with Universitas Pendidikan Indonesia (December 2024). Focus: OOP fundamentals, design patterns, and clean code.
-- **Backend Development Fundamental**: Issued by MySkill Short Class (September 2024, Credential ID: 186940/WEB/LM/09/2024). Focus: Backend architecture and API development.
-- **Algoritma Pemrograman Course**: Issued by Ruang Koding (2024). Focus: Algorithm design, logic formulation, and data structures.
-
-## Official Verification Profiles
-- GitHub: https://github.com/AdzrilIlham
-- LinkedIn: https://www.linkedin.com/in/adzril-ilham/
-- Instagram: https://instagram.com/adzlhrn
+## Official Profiles
+- [Portfolio Website](https://www.adzrililham.my.id/): Primary personal portfolio.
+- [GitHub](https://github.com/AdzrilIlham): Open-source repositories and engineering projects.
+- [LinkedIn](https://www.linkedin.com/in/adzril-ilham/): Professional profile and academic milestones.
+- [Instagram](https://instagram.com/adzlhrn): Personal social profile.
+- [Email](mailto:adzril774@gmail.com): Direct contact for internship and project inquiries.

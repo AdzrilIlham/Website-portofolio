@@ -1,11 +1,15 @@
+import { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Expertise from './components/Expertise';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Footer from './components/Footer';
 import FlowArt, { FlowSection } from './components/ui/story-scroll';
+
+const Expertise = lazy(() => import('./components/Expertise'));
+const Skills = lazy(() => import('./components/Skills'));
+const Projects = lazy(() => import('./components/Projects'));
+const Experience = lazy(() => import('./components/Experience'));
+const Footer = lazy(() => import('./components/Footer'));
+
+const SectionFallback = () => <div className="min-h-screen w-full" aria-hidden="true" />;
 
 function App() {
   return (
@@ -17,23 +21,33 @@ function App() {
         </FlowSection>
 
         <FlowSection id="expertise" aria-label="02 — Area of Expertise" style={{ backgroundColor: '#1351AA', color: '#E8E8E8' }}>
-          <Expertise />
+          <Suspense fallback={<SectionFallback />}>
+            <Expertise />
+          </Suspense>
         </FlowSection>
 
         <FlowSection id="skills" aria-label="03 — Tech Stack & Workflow" style={{ backgroundColor: '#E8E8E8', color: '#1351AA' }}>
-          <Skills />
+          <Suspense fallback={<SectionFallback />}>
+            <Skills />
+          </Suspense>
         </FlowSection>
 
         <FlowSection id="projects" aria-label="04 — Featured Projects" style={{ backgroundColor: '#1351AA', color: '#E8E8E8' }}>
-          <Projects />
+          <Suspense fallback={<SectionFallback />}>
+            <Projects />
+          </Suspense>
         </FlowSection>
 
         <FlowSection id="experience" aria-label="05 — Education & Experience" style={{ backgroundColor: '#E8E8E8', color: '#0F172A' }}>
-          <Experience />
+          <Suspense fallback={<SectionFallback />}>
+            <Experience />
+          </Suspense>
         </FlowSection>
 
         <FlowSection id="contact" aria-label="06 — Let's Connect" style={{ backgroundColor: '#1351AA', color: '#E8E8E8' }}>
-          <Footer />
+          <Suspense fallback={<SectionFallback />}>
+            <Footer />
+          </Suspense>
         </FlowSection>
       </FlowArt>
     </div>
