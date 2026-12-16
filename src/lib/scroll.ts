@@ -1,8 +1,7 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollToPlugin);
 
 export const sectionScrollPositions = new Map<string, number>();
 
@@ -11,32 +10,45 @@ export function getSectionScrollPosition(id: string): number | undefined {
 }
 
 export function scrollToSection(id: string, onComplete?: () => void) {
-  const targetPos = getSectionScrollPosition(id);
-
-  if (targetPos === undefined) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  const el = document.getElementById(id);
+  if (!el) {
     if (onComplete) onComplete();
     return;
   }
 
-  const currentScroll = window.scrollY;
-  const distance = Math.abs(targetPos - currentScroll);
+  let targetPos = 0;
 
-  // Smooth, dynamic duration:
-  // Short hop (Skills -> Projects, ~1100px): ~0.75s
-  // Long glide (About -> Contact, ~5000px): ~1.15s
-  const duration = Math.min(1.2, Math.max(0.65, 0.55 + (distance / 5000) * 0.65));
+  if (id !== 'about') {
+    const parent = el.parentElement;
+    if (parent) {
+      const sections = Array.from(
+        parent.querySelectorAll<HTMLElement>(':scope > [data-flow-section]'),
+      );
+      const idx = sections.indexOf(el);
+      if (idx >= 0) {
+        let offset = 0;
+        for (let i = 0; i < idx; i++) {
+          offset += sections[i].offsetHeight;
+        }
+        targetPos = Math.round(offset);
+      } else {
+        targetPos = Math.max(
+          0,
+          Math.round(el.getBoundingClientRect().top + window.scrollY),
+        );
+      }
+    }
+  }
+
+  const distance = Math.abs(targetPos - window.scrollY);
+  const duration = Math.min(0.95, Math.max(0.45, 0.4 + (distance / 5000) * 0.55));
 
   gsap.to(window, {
-    scrollTo: { y: targetPos, autoKill: false },
+    scrollTo: { y: targetPos, autoKill: true },
     duration,
-    ease: 'power2.inOut',
+    ease: 'power2.out',
     overwrite: 'auto',
     onComplete: () => {
-      ScrollTrigger.update();
       if (onComplete) onComplete();
     },
   });

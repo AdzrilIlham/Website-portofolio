@@ -96,7 +96,7 @@ export function NavBar({ items, className }: NavBarProps) {
         className,
       )}
     >
-      <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 md:gap-2 bg-white/95 sm:bg-white/85 backdrop-blur-2xl backdrop-saturate-150 border border-slate-200/90 p-1.5 sm:p-1.5 md:py-1.5 md:px-2 rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.14)]">
+      <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 md:gap-2 bg-white/96 border border-slate-200/90 p-1.5 sm:p-1.5 md:py-1.5 md:px-2 rounded-full shadow-[0_10px_28px_rgba(7,26,64,0.14)]">
         {items.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.name

@@ -83,7 +83,7 @@ export default function Hero() {
           </motion.h1>
 
           <TextAnimate
-            animation="blurIn"
+            animation="fadeIn"
             as="h2"
             delay={0.3}
             duration={0.7}
@@ -167,7 +167,6 @@ export default function Hero() {
           <motion.div
             variants={itemVariants}
             className="hidden lg:flex items-center justify-center"
-            style={{ willChange: "transform, opacity" }}
           >
             <div className="relative w-full max-w-[380px] xl:max-w-[420px] aspect-[3/4]">
               <img

@@ -194,7 +194,7 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-7"
           >
-            <div className="bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-8 backdrop-blur-xs shadow-xl">
+            <div className="bg-white/8 border border-white/15 rounded-2xl p-6 sm:p-8 shadow-xl">
               <h3 className="text-xl font-bold mb-6 text-[#E8E8E8]">Send a Message</h3>
 
               {/* Simple Neutral Blur Notification Banner (No Color, Single Banner) */}
@@ -206,7 +206,7 @@ export default function Footer() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.25 }}
-                    className="mb-6 p-4 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-[#E8E8E8] flex items-center justify-between gap-3 shadow-md"
+                    className="mb-6 p-4 rounded-xl bg-white/12 border border-white/20 text-[#E8E8E8] flex items-center justify-between gap-3 shadow-md"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <CheckCircle2 size={20} className="text-white shrink-0" />
@@ -237,7 +237,7 @@ export default function Footer() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.25 }}
-                    className="mb-6 p-4 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-[#E8E8E8] flex items-center justify-between gap-3 shadow-md"
+                    className="mb-6 p-4 rounded-xl bg-white/12 border border-white/20 text-[#E8E8E8] flex items-center justify-between gap-3 shadow-md"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <AlertCircle size={20} className="text-white shrink-0" />

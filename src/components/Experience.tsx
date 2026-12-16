@@ -9,78 +9,270 @@ import {
   Layers,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Award,
   Eye,
   X,
   Sparkles,
   ExternalLink,
+  ArrowRight,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Certificate {
   id: string;
+  tabLabel: string;
+  year: string;
   title: string;
   issuer: string;
   period: string;
   category: string;
+  description: string;
   image: string;
   skills: string[];
   credentialId?: string;
+  verifyUrl?: string;
 }
 
 const certificates: Certificate[] = [
+  // Deck 1: IBM Data Analytics & Data Science (6 Certificates)
+  {
+    id: 'ibm-intro-da',
+    tabLabel: 'Intro Data',
+    year: '2026',
+    title: 'Introduction to Data Analytics',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'Data Analytics',
+    description:
+      'Mastered the end-to-end data analytics ecosystem, data roles, lifecycle workflows, and foundational methodologies for turning raw data into business insights.',
+    image: '/certificates/cert-ibm-intro-data-analytics.jpg',
+    skills: ['Data Analytics', 'Data Ecosystem', 'Data Lifecycle', 'Business Insights'],
+    credentialId: 'G5YVG7CK53SD',
+    verifyUrl: 'https://coursera.org/verify/G5YVG7CK53SD',
+  },
+  {
+    id: 'ibm-excel-da',
+    tabLabel: 'Excel Data',
+    year: '2026',
+    title: 'Excel Basics for Data Analysis',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'Spreadsheets',
+    description:
+      'Applied spreadsheet data wrangling, cleaning, filtering, lookup formulas, and PivotTables in Microsoft Excel to structure analytical datasets.',
+    image: '/certificates/cert-ibm-excel-basics.jpg',
+    skills: ['Microsoft Excel', 'Data Cleaning', 'PivotTables', 'Data Wrangling'],
+    credentialId: '4VS5WEDUDNHI',
+    verifyUrl: 'https://coursera.org/verify/4VS5WEDUDNHI',
+  },
+  {
+    id: 'ibm-viz-cognos',
+    tabLabel: 'Data Viz',
+    year: '2026',
+    title: 'Data Visualization & Dashboards with Excel and Cognos',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'Visualization',
+    description:
+      'Designed interactive KPI dashboards, visual storytelling charts, and executive reporting views using Excel and IBM Cognos Analytics.',
+    image: '/certificates/cert-ibm-data-viz-cognos.jpg',
+    skills: ['IBM Cognos', 'Data Visualization', 'KPI Dashboards', 'Data Storytelling'],
+    credentialId: 'H2IZ4A9XOCMA',
+    verifyUrl: 'https://coursera.org/verify/H2IZ4A9XOCMA',
+  },
+  {
+    id: 'ibm-python-ds',
+    tabLabel: 'Python AI',
+    year: '2026',
+    title: 'Python for Data Science, AI & Development',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'Python & AI',
+    description:
+      'Built strong Python programming proficiency with Pandas, NumPy, REST APIs, and web scraping pipelines tailored for data science workflows.',
+    image: '/certificates/cert-ibm-python-ds-ai.jpg',
+    skills: ['Python', 'Pandas & NumPy', 'REST APIs', 'Web Scraping'],
+    credentialId: '5GYHM9RNZERG',
+    verifyUrl: 'https://coursera.org/verify/5GYHM9RNZERG',
+  },
+  {
+    id: 'ibm-python-proj',
+    tabLabel: 'Py Project',
+    year: '2026',
+    title: 'Python Project for Data Science',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'Data Project',
+    description:
+      'Completed a hands-on Python data science capstone extracting financial datasets, transforming time-series records, and visualizing analytical dashboards.',
+    image: '/certificates/cert-ibm-python-project-ds.jpg',
+    skills: ['Python Capstone', 'Data Extraction', 'Jupyter Notebook', 'Plotly'],
+    credentialId: '79OGCVBA8VJY',
+    verifyUrl: 'https://coursera.org/verify/79OGCVBA8VJY',
+  },
+  {
+    id: 'ibm-sql-ds',
+    tabLabel: 'SQL & DB',
+    year: '2026',
+    title: 'Databases and SQL for Data Science with Python',
+    issuer: 'IBM · Coursera',
+    period: 'Okt 2026',
+    category: 'SQL & Databases',
+    description:
+      'Wrote relational SQL queries, joins, aggregations, and subqueries integrated directly with Python notebooks to analyze real-world databases.',
+    image: '/certificates/cert-ibm-sql-data-science.jpg',
+    skills: ['SQL', 'Relational DB', 'Python DB-API', 'Query Optimization'],
+    credentialId: 'TACEB1GGNWZ9',
+    verifyUrl: 'https://coursera.org/verify/TACEB1GGNWZ9',
+  },
+  // Deck 2: Software Engineering & Leadership (6 Certificates)
   {
     id: 'uiux-unissula',
+    tabLabel: 'UI/UX',
+    year: '2025',
     title: 'Finalis Perlombaan UI/UX',
-    issuer: 'HIMA Teknik Informatika UNISSULA',
+    issuer: 'HIMA TIF UNISSULA',
     period: 'Juli 2025',
     category: 'Competition',
+    description:
+      'Recognized as a finalist in national UI/UX competition, crafting user-centered wireframes, interactive Figma prototypes, and research-backed flows.',
     image: '/certificates/cert-uiux-unissula.webp',
     skills: ['UI/UX Design', 'Design Thinking', 'User Research', 'Figma Prototyping'],
     credentialId: '59/PESERTA/INFORMATICS EVENT/HM-TIF/FTI/SA/VII/2025',
   },
   {
     id: 'java-oop',
+    tabLabel: 'Java OOP',
+    year: '2024',
     title: 'Java for Object Oriented Programming',
-    issuer: 'Wajar.id & Universitas Pendidikan Indonesia (UPI)',
+    issuer: 'Wajar.id & UPI',
     period: 'Desember 2024',
     category: 'OOP & Java',
+    description:
+      'Completed intensive training in Java Object-Oriented Programming covering encapsulation, inheritance, polymorphism, and clean SOLID architecture.',
     image: '/certificates/cert-java-oop.webp',
     skills: ['Java', 'OOP Architecture', 'SOLID Principles', 'Design Patterns'],
   },
   {
     id: 'backend-myskill',
+    tabLabel: 'Backend',
+    year: '2024',
     title: 'Backend Development Fundamental',
     issuer: 'MySkill Short Class',
     period: 'September 2024',
     category: 'Backend',
+    description:
+      'Mastered core backend engineering fundamentals including RESTful API design, server-side request lifecycles, and relational database modeling.',
     image: '/certificates/cert-backend-myskill.webp',
     skills: ['Backend Architecture', 'RESTful API', 'Server Logic', 'Database Design'],
     credentialId: '186940/WEB/LM/09/2024',
   },
   {
     id: 'algo-ruangkoding',
+    tabLabel: 'Algorithms',
+    year: '2024',
     title: 'Algoritma Pemrograman Course',
     issuer: 'Ruang Koding',
     period: '2024',
     category: 'Algorithms',
+    description:
+      'Strengthened computational thinking, structured control flows, data structures, and systematic algorithmic problem-solving foundations.',
     image: '/certificates/cert-algo-ruangkoding.webp',
     skills: ['Algorithms', 'Logic & Flow', 'Data Structures', 'Problem Solving'],
   },
+  {
+    id: 'dies-natalis-rpl',
+    tabLabel: 'Dies Natalis',
+    year: '2025',
+    title: 'Ketua Logistik Dies Natalis RPL ke-6',
+    issuer: 'HIMA RPL UPI Cibiru',
+    period: 'Juni 2025',
+    category: 'Leadership',
+    description:
+      'Led the Logistics Division for the 6th Software Engineering Anniversary at UPI Kampus Cibiru, coordinating equipment procurement and venue readiness.',
+    image: '/certificates/cert-dies-natalis-rpl.jpg',
+    skills: ['Leadership', 'Logistics Ops', 'Event Management', 'Team Coordination'],
+    credentialId: 'T-343/C1/H.RPL/2025',
+  },
+  {
+    id: 'rpl-gts-2025',
+    tabLabel: 'GTS 2025',
+    year: '2025',
+    title: 'Staff Divisi Acara RPL Goes to School 2025',
+    issuer: 'HIMA RPL UPI Cibiru',
+    period: 'September 2025',
+    category: 'Leadership',
+    description:
+      'Served on the Event Division for RPL Goes to School 2025 outreach program, orchestrating rundowns, interactive sessions, and audience engagement.',
+    image: '/certificates/cert-rpl-gts-2025.jpg',
+    skills: ['Event Planning', 'Public Speaking', 'Outreach', 'Collaboration'],
+    credentialId: 'T-594/C1/H.RPL/2025',
+  },
 ];
 
-const education = [
+const certificateDecks: { id: string; label: string; items: Certificate[] }[] = [
   {
+    id: 'deck-left',
+    label: 'IBM Data Analytics & Science',
+    items: certificates.slice(0, 6),
+  },
+  {
+    id: 'deck-right',
+    label: 'Engineering & Leadership',
+    items: certificates.slice(6, 12),
+  },
+];
+
+interface EducationItem {
+  id: string;
+  tabLabel: string;
+  degree: string;
+  institution: string;
+  period: string;
+  summary: string;
+  coursework: string[];
+  logo?: string;
+  theme: 'blue' | 'cream';
+  tabAlign: 'left' | 'right';
+}
+
+const education: EducationItem[] = [
+  {
+    id: 'sman10',
+    tabLabel: 'SMA Negeri 10 Bekasi',
+    degree: 'Natural Sciences Track (Jurusan IPA)',
+    institution: 'SMA Negeri 10 Bekasi',
+    period: '2021 – 2024',
+    summary:
+      'Built a strong analytical foundation in mathematics, natural sciences, and structured problem-solving before specializing in software engineering.',
+    coursework: [
+      'Mathematics',
+      'Physics',
+      'Analytical Problem Solving',
+      'Scientific Reasoning',
+    ],
+    logo: '/icons/sman10.png',
+    theme: 'cream',
+    tabAlign: 'left',
+  },
+  {
+    id: 'upi',
+    tabLabel: 'UPI · Software Engineering',
     degree: 'Undergraduate in Software Engineering (Rekayasa Perangkat Lunak)',
     institution: 'Universitas Pendidikan Indonesia (UPI)',
-    period: 'Nov 2024 - 2028',
+    period: 'Nov 2024 – 2028',
+    summary:
+      'Pursuing an undergraduate degree in Software Engineering with hands-on projects in full-stack web architecture, relational databases, and applied statistical web systems.',
     coursework: [
       'Object-Oriented Programming',
       'Database Systems',
       'Web Application Development',
       'Data Structures & Algorithms',
     ],
-    icon: GraduationCap,
+    logo: '/icons/upi.png',
+    theme: 'blue',
+    tabAlign: 'right',
   },
 ];
 
@@ -219,33 +411,20 @@ const Pin = ({ className }: { className?: string }) => (
   </svg>
 );
 
-// Circuit Cable Bridge physically connecting Card A to Card B with GPU-accelerated pulse
-const CircuitBridge = ({ index }: { index: number }) => {
+// Static lightweight Circuit Cable Bridge connecting Card A to Card B (0% idle CPU)
+const CircuitBridge = () => {
   return (
     <div className="flex-shrink-0 flex items-center justify-center w-8 sm:w-12 self-center relative pointer-events-none -mx-1">
       <svg className="w-full h-8 overflow-visible" viewBox="0 0 48 24">
-        {/* Physical Copper Circuit Wire */}
         <path
           d="M 0 12 H 48"
           stroke="currentColor"
           strokeWidth="2"
-          className="text-primary/25"
+          strokeDasharray="4 4"
+          className="text-primary/35"
           fill="none"
         />
-
-        {/* Animated Light Flash Pulse (GPU-accelerated CSS keyframe animation) */}
-        <path
-          d="M 0 12 H 48"
-          stroke="url(#experience-wire-pulse)"
-          strokeWidth="3.5"
-          fill="none"
-          className="circuit-pulse-beam"
-          style={{ animationDelay: `${(index % 4) * 0.35}s` }}
-        />
-
-        {/* Left connector pin */}
         <circle cx="2" cy="12" r="3" fill="var(--color-primary)" />
-        {/* Right connector pin */}
         <circle cx="46" cy="12" r="3" fill="var(--color-primary)" />
       </svg>
     </div>
@@ -256,6 +435,14 @@ export default function Experience() {
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [activeEduId, setActiveEduId] = useState<string | null>('upi');
+  const [activeCertTab, setActiveCertTab] = useState<Record<string, number>>({
+    'deck-left': 0,
+    'deck-right': 0,
+  });
+  const toggleEduFolder = (id: string) => {
+    setActiveEduId((prev) => (prev === id ? null : id));
+  };
 
   // Body scroll lock & ESC key listener for certificate modal
   useEffect(() => {
@@ -320,34 +507,9 @@ export default function Experience() {
     }, 1200);
   }, []);
 
-  // Continuous Auto-Scroll Engine (Buttery smooth 60/120fps with delta-time, ZERO layout thrashing)
+  // Cleanup interaction timeout on unmount (0% idle CPU — manual & touch scroll only)
   useEffect(() => {
-    let animationFrameId: number;
-    let lastTime = performance.now();
-    const pixelsPerSecond = 45; // Silky smooth, gentle reading speed
-
-    const step = (currentTime: number) => {
-      const deltaSeconds = Math.min((currentTime - lastTime) / 1000, 0.1);
-      lastTime = currentTime;
-
-      if (
-        scrollRef.current &&
-        !isHoveredRef.current &&
-        !isInteractingRef.current &&
-        halfWidthRef.current > 50
-      ) {
-        scrollPosRef.current += pixelsPerSecond * deltaSeconds;
-        if (scrollPosRef.current >= halfWidthRef.current) {
-          scrollPosRef.current -= halfWidthRef.current;
-        }
-        scrollRef.current.scrollLeft = scrollPosRef.current;
-      }
-      animationFrameId = requestAnimationFrame(step);
-    };
-
-    animationFrameId = requestAnimationFrame(step);
     return () => {
-      cancelAnimationFrame(animationFrameId);
       if (interactionTimeoutRef.current) {
         clearTimeout(interactionTimeoutRef.current);
       }
@@ -423,7 +585,7 @@ export default function Experience() {
   return (
     <section className="py-20 sm:py-24 bg-transparent relative overflow-hidden">
       <div className="container px-4 sm:px-6 mx-auto md:px-12 max-w-6xl relative z-10 space-y-16 sm:space-y-20">
-        
+
         {/* ================= 1. EDUCATION (FOUNDATION ROOT) ================= */}
         <div id="education" className="max-w-4xl mx-auto">
           <motion.div
@@ -445,63 +607,298 @@ export default function Experience() {
           </motion.div>
 
           <div className="relative">
-            {education.map((edu, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4 }}
-                className="bg-white rounded-2xl border border-[#0F172A]/15 p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300"
-              >
-                {/* Top Row: Logo UPI + Badges */}
-                <div className="flex items-start gap-4 mb-3">
-                  {/* UPI Rounded Logo */}
-                  <div className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-[#0F172A]/15 bg-white shadow-sm flex items-center justify-center p-1.5 overflow-hidden">
-                    <img
-                      src="/icons/upi.png"
-                      alt="Universitas Pendidikan Indonesia"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+            {/* Minimalist Two-Tone Stacked File Folders (Royal Blue & Cream) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45 }}
+              className="relative pt-2"
+            >
+              <div className="flex flex-col">
+                {education.map((edu, index) => {
+                  const isActive = activeEduId === edu.id;
+                  const isBlue = edu.theme === 'blue';
+                  const isRightTab = edu.tabAlign === 'right';
+                  const isLast = index === education.length - 1;
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs text-[#0F172A]/70 font-medium px-3 py-0.5 bg-[#0F172A]/5 rounded-full border border-[#0F172A]/10 w-fit">
-                        <Calendar size={13} />
-                        {edu.period}
-                      </span>
-                    </div>
+                  const tabBg = isBlue ? '#1351AA' : '#F6F5F0';
+                  const bodyBgStyle = isBlue
+                    ? {
+                      background:
+                        'linear-gradient(165deg, #1659BA 0%, #1351AA 52%, #0F428C 100%)',
+                    }
+                    : {
+                      background:
+                        'linear-gradient(165deg, #FAF9F5 0%, #F6F5F0 55%, #EEECE3 100%)',
+                    };
 
-                    <h3 className="text-lg sm:text-xl font-bold text-primary mb-0.5">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-sm sm:text-base font-semibold text-primary/80">
-                      {edu.institution}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-primary/10">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-primary mb-2.5">
-                    <BookOpen size={14} />
-                    <span>Relevant Coursework</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {edu.coursework.map((course, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 bg-primary/5 hover:bg-primary/10 text-primary text-xs font-medium rounded-lg border border-primary/15 transition-colors"
+                  return (
+                    <div
+                      key={edu.id}
+                      style={{ zIndex: index + 1 }}
+                      className={cn(
+                        'relative transition-transform duration-300 ease-out',
+                        index > 0 && '-mt-5 sm:-mt-6',
+                        !isActive && 'hover:-translate-y-1.5'
+                      )}
+                    >
+                      {/* Folder Tab Row */}
+                      <div
+                        className={cn(
+                          'flex items-end',
+                          isRightTab ? 'justify-end' : 'justify-start'
+                        )}
                       >
-                        {course}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                        {/* Concave Left Curve (for Right-aligned tab) */}
+                        {isRightTab && (
+                          <svg
+                            viewBox="0 0 28 28"
+                            className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 -mr-px pointer-events-none select-none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M28 0 C17 0 14 28 0 28 L28 28 Z"
+                              fill={tabBg}
+                            />
+                          </svg>
+                        )}
+
+                        {/* Clickable Folder Tab */}
+                        <button
+                          type="button"
+                          onClick={() => toggleEduFolder(edu.id)}
+                          aria-expanded={isActive}
+                          aria-controls={`edu-folder-${edu.id}`}
+                          className={cn(
+                            'group relative flex items-center justify-between gap-2.5 px-5 sm:px-7 h-11 sm:h-12 min-w-[210px] sm:min-w-[270px] max-w-[78%] sm:max-w-[52%] rounded-t-[18px] cursor-pointer select-none transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1351AA]',
+                            isBlue
+                              ? 'bg-[#1351AA] text-white shadow-[0_-6px_18px_-8px_rgba(15,23,42,0.35)]'
+                              : 'bg-[#F6F5F0] text-[#1351AA] shadow-[0_-6px_18px_-8px_rgba(15,23,42,0.22)]'
+                          )}
+                        >
+                          {/* Subtle top highlight line on tab */}
+                          <span
+                            className={cn(
+                              'pointer-events-none absolute inset-x-3 top-0 h-px rounded-full',
+                              isBlue ? 'bg-white/25' : 'bg-white/90'
+                            )}
+                          />
+                          <span className="truncate text-xs sm:text-sm font-bold tracking-tight">
+                            {edu.tabLabel}
+                          </span>
+                          <span
+                            className={cn(
+                              'shrink-0 w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300',
+                              isBlue
+                                ? 'bg-white/15 text-white/90'
+                                : 'bg-[#1351AA]/10 text-[#1351AA]',
+                              isActive && 'rotate-180'
+                            )}
+                          >
+                            <ChevronDown size={13} />
+                          </span>
+                        </button>
+
+                        {/* Concave Right Curve (for Left-aligned tab) */}
+                        {!isRightTab && (
+                          <svg
+                            viewBox="0 0 28 28"
+                            className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 -ml-px pointer-events-none select-none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M0 0 C11 0 14 28 28 28 L0 28 Z"
+                              fill={tabBg}
+                            />
+                          </svg>
+                        )}
+                      </div>
+
+                      {/* Folder Body */}
+                      <div
+                        style={bodyBgStyle}
+                        className={cn(
+                          'relative overflow-hidden transition-shadow duration-300',
+                          isRightTab
+                            ? 'rounded-tl-[22px] rounded-tr-none'
+                            : 'rounded-tr-[22px] rounded-tl-none',
+                          isLast ? 'rounded-b-[24px]' : 'rounded-b-[14px]',
+                          isBlue
+                            ? 'border border-[#0E3B7C]/80 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.42),0_14px_30px_-14px_rgba(19,81,170,0.38)]'
+                            : 'border border-[#1351AA]/15 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.24),0_12px_26px_-14px_rgba(15,23,42,0.16)]'
+                        )}
+                      >
+                        {/* Authentic Front-Sheet Paper Crease Line */}
+                        <div
+                          className={cn(
+                            'w-full h-[6px] border-b',
+                            isBlue
+                              ? 'bg-white/[0.04] border-white/15'
+                              : 'bg-[#1351AA]/[0.03] border-[#1351AA]/12'
+                          )}
+                        />
+
+                        {/* Clickable Collapsed Strip Header */}
+                        <button
+                          type="button"
+                          onClick={() => toggleEduFolder(edu.id)}
+                          className={cn(
+                            'w-full text-left px-5 sm:px-8 flex items-center justify-between gap-4 cursor-pointer transition-all duration-300',
+                            isActive
+                              ? 'pt-5 sm:pt-6 pb-2'
+                              : isLast
+                                ? 'py-5 sm:py-6'
+                                : 'pt-4 pb-8 sm:pt-5 sm:pb-10'
+                          )}
+                        >
+                          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                            {edu.logo ? (
+                              <div
+                                className={cn(
+                                  'shrink-0 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-white shadow-sm flex items-center justify-center p-1.5 overflow-hidden border',
+                                  isBlue
+                                    ? 'border-white/30'
+                                    : 'border-[#1351AA]/15'
+                                )}
+                              >
+                                <img
+                                  src={edu.logo}
+                                  alt={edu.institution}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                            ) : (
+                              <div
+                                className={cn(
+                                  'shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center border',
+                                  isBlue
+                                    ? 'bg-white/12 border-white/20 text-white'
+                                    : 'bg-[#1351AA]/10 border-[#1351AA]/18 text-[#1351AA]'
+                                )}
+                              >
+                                <GraduationCap size={20} />
+                              </div>
+                            )}
+
+                            <div className="min-w-0">
+                              <h3
+                                className={cn(
+                                  'font-bold leading-snug truncate sm:whitespace-normal transition-colors',
+                                  isActive
+                                    ? 'text-base sm:text-xl'
+                                    : 'text-sm sm:text-base',
+                                  isBlue ? 'text-white' : 'text-[#0F172A]'
+                                )}
+                              >
+                                {edu.degree}
+                              </h3>
+                              <p
+                                className={cn(
+                                  'text-xs sm:text-sm font-medium truncate',
+                                  isBlue
+                                    ? 'text-white/80'
+                                    : 'text-[#1351AA]/85'
+                                )}
+                              >
+                                {edu.institution}
+                              </p>
+                            </div>
+                          </div>
+
+                          <span
+                            className={cn(
+                              'shrink-0 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full border',
+                              isBlue
+                                ? 'bg-white/12 border-white/20 text-white/95'
+                                : 'bg-[#1351AA]/8 border-[#1351AA]/18 text-[#1351AA]'
+                            )}
+                          >
+                            <Calendar size={12} />
+                            <span>{edu.period}</span>
+                          </span>
+                        </button>
+
+                        {/* Smooth Animated Expandable Content */}
+                        <AnimatePresence initial={false}>
+                          {isActive && (
+                            <motion.div
+                              id={`edu-folder-${edu.id}`}
+                              key="content"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{
+                                height: {
+                                  duration: 0.38,
+                                  ease: [0.22, 1, 0.36, 1],
+                                },
+                                opacity: { duration: 0.24, ease: 'easeOut' },
+                              }}
+                              className="overflow-hidden"
+                            >
+                              <div
+                                className={cn(
+                                  'px-5 sm:px-8 pt-2',
+                                  isLast ? 'pb-7 sm:pb-8' : 'pb-11 sm:pb-12'
+                                )}
+                              >
+                                <p
+                                  className={cn(
+                                    'text-xs sm:text-sm leading-relaxed mb-5 max-w-3xl',
+                                    isBlue
+                                      ? 'text-white/85'
+                                      : 'text-[#0F172A]/75'
+                                  )}
+                                >
+                                  {edu.summary}
+                                </p>
+
+                                <div
+                                  className={cn(
+                                    'pt-4 border-t',
+                                    isBlue
+                                      ? 'border-white/15'
+                                      : 'border-[#1351AA]/15'
+                                  )}
+                                >
+                                  <div
+                                    className={cn(
+                                      'flex items-center gap-1.5 text-xs font-bold mb-2.5',
+                                      isBlue ? 'text-white/95' : 'text-[#1351AA]'
+                                    )}
+                                  >
+                                    <BookOpen size={14} />
+                                    <span>Relevant Coursework & Focus</span>
+                                  </div>
+                                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                                    {edu.coursework.map((course, i) => (
+                                      <span
+                                        key={i}
+                                        className={cn(
+                                          'px-3 py-1 text-xs font-medium rounded-lg border transition-colors',
+                                          isBlue
+                                            ? 'bg-white/12 hover:bg-white/20 text-white border-white/20'
+                                            : 'bg-white hover:bg-[#1351AA]/8 text-[#1351AA] border-[#1351AA]/18 shadow-2xs'
+                                        )}
+                                      >
+                                        {course}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
 
             {/* ================= LICENSES & CERTIFICATIONS ================= */}
             <div className="mt-12">
@@ -530,95 +927,381 @@ export default function Experience() {
                 </span>
               </motion.div>
 
-              {/* 2-Column Responsive Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                {certificates.map((cert) => (
-                  <motion.div
-                    key={cert.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-30px' }}
-                    transition={{ duration: 0.4 }}
-                    onClick={() => setSelectedCert(cert)}
-                    className="group bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-xl hover:border-[#1351AA]/40 transition-all duration-300 cursor-pointer flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Certificate Thumbnail Preview Container */}
-                      <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100/90 border border-slate-200/90 mb-4 flex items-center justify-center p-2.5">
-                        <img
-                          src={cert.image}
-                          alt={cert.title}
-                          className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 pointer-events-none select-none"
-                          loading="lazy"
-                        />
-                        {/* Hover Overlay with Eye Icon */}
-                        <div className="absolute inset-0 bg-[#0F172A]/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center backdrop-blur-[2px]">
-                          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#1351AA] text-xs font-bold shadow-lg">
-                            <Eye size={15} />
-                            Preview Certificate
-                          </span>
-                        </div>
-                        {/* Category Badge */}
-                        <div className="absolute top-3 left-3 pointer-events-none">
-                          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1351AA] text-white shadow-xs">
-                            {cert.category}
-                          </span>
-                        </div>
-                      </div>
+              {/* 2-Deck Physical Ring-Binder Cards with Fused Tabs & Realistic Page-Turn */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-9 items-stretch pl-3">
+                {certificateDecks.map((deck, deckIdx) => {
+                  const activeIndex = activeCertTab[deck.id] ?? 0;
+                  const cert = deck.items[activeIndex] ?? deck.items[0];
+                  const isBlueSheet = activeIndex % 2 === 1;
+                  const sheetBg = isBlueSheet ? '#1351AA' : '#F6F5F0';
+                  const tabCount = deck.items.length;
+                  const stepDeck = (delta: number) => {
+                    setActiveCertTab((prev) => ({
+                      ...prev,
+                      [deck.id]:
+                        ((prev[deck.id] ?? 0) + delta + tabCount) % tabCount,
+                    }));
+                  };
 
-                      {/* Header: Issuer + Period */}
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <p className="text-xs font-semibold text-[#1351AA] uppercase tracking-wider truncate">
-                          {cert.issuer}
-                        </p>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium shrink-0">
-                          <Calendar size={13} />
-                          {cert.period}
-                        </span>
-                      </div>
-
-                      {/* Certificate Title */}
-                      <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#1351AA] transition-colors leading-snug mb-3">
-                        {cert.title}
-                      </h3>
-
-                      {/* Skills Tags */}
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {cert.skills.map((skill, sIdx) => (
-                          <span
-                            key={sIdx}
-                            className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200/80"
+                  return (
+                    <motion.div
+                      key={deck.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-30px' }}
+                      transition={{ duration: 0.4, delay: deckIdx * 0.08 }}
+                      className="relative flex items-stretch h-[515px] sm:h-[545px]"
+                    >
+                      {/* Left Spiral Binder Rings (Fixed Hinge Overlay) */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none select-none absolute -left-3.5 top-0 bottom-0 w-9 z-40 flex flex-col justify-between py-6"
+                      >
+                        <span className="absolute left-[7px] top-3 bottom-3 w-[5px] rounded-full bg-[#DCE8FA] border border-[#0E3B7C]/55" />
+                        {Array.from({ length: 8 }).map((_, ringIdx) => (
+                          <div
+                            key={ringIdx}
+                            className="relative flex items-center h-4"
                           >
-                            {skill}
-                          </span>
+                            <span
+                              className={cn(
+                                'absolute left-[21px] w-3.5 h-3.5 rounded-full border-[1.5px] transition-colors duration-300',
+                                isBlueSheet
+                                  ? 'bg-[#0A2C5E] border-white/45'
+                                  : 'bg-[#E2E8F0] border-[#0E3B7C]/55'
+                              )}
+                            />
+                            <span className="relative z-10 w-[27px] h-[9px] rounded-full bg-[#F4F8FF] border-[1.5px] border-[#0E3B7C]/80 shadow-[0_1.5px_2px_rgba(15,23,42,0.22)]" />
+                          </div>
                         ))}
                       </div>
-                    </div>
 
-                    {/* Card Footer: Action button */}
-                    <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                      <span className="text-slate-500 truncate font-medium">
-                        {cert.credentialId ? `ID: ${cert.credentialId}` : 'Verified Credential'}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#1351AA] group-hover:translate-x-0.5 transition-transform shrink-0">
-                        View Certificate
-                        <Eye size={14} />
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
+                      {/* Static Stacked Binder Base (Always Visible Underneath — Zero Blank Void) */}
+                      <div className="relative flex-1 flex items-stretch">
+                        {/* Underneath Paper Stack Backing */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 left-0 right-9 sm:right-10 rounded-[22px] bg-[#E8ECF4] border border-[#1351AA]/12 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] z-0"
+                        />
+
+                        {/* Static Clickable Right Tab Rail (All Inactive Tabs Stay Stacked Behind) */}
+                        <div className="absolute top-0 bottom-0 right-0 w-9 sm:w-10 flex flex-col z-10 select-none">
+                          {deck.items.map((item, idx) => {
+                            const isSelected = idx === activeIndex;
+                            const isBlueTab = idx % 2 === 1;
+                            const tabFill = isBlueTab ? '#1351AA' : '#F6F5F0';
+
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() =>
+                                  setActiveCertTab((prev) => ({
+                                    ...prev,
+                                    [deck.id]: idx,
+                                  }))
+                                }
+                                aria-pressed={isSelected}
+                                title={item.title}
+                                className={cn(
+                                  'relative flex-1 w-full flex items-center justify-center cursor-pointer transition-transform duration-200 focus:outline-none',
+                                  idx > 0 && '-mt-2.5',
+                                  isSelected
+                                    ? 'opacity-0 pointer-events-none'
+                                    : 'z-10 hover:translate-x-0.5'
+                                )}
+                              >
+                                {idx === 0 && (
+                                  <span
+                                    aria-hidden="true"
+                                    style={{ backgroundColor: tabFill }}
+                                    className="pointer-events-none absolute top-0 bottom-3 -left-6 w-7 rounded-tl-md"
+                                  />
+                                )}
+                                <svg
+                                  viewBox="0 0 40 96"
+                                  preserveAspectRatio="none"
+                                  className="absolute inset-0 w-full h-full pointer-events-none"
+                                  aria-hidden="true"
+                                >
+                                  <path
+                                    d={
+                                      idx === 0
+                                        ? 'M0,0 L28,0 Q40,0 40,10 L40,78 Q40,86 32,89 L0,96 Z'
+                                        : 'M0,0 L32,8 Q40,10 40,18 L40,78 Q40,86 32,89 L0,96 Z'
+                                    }
+                                    fill={tabFill}
+                                  />
+                                </svg>
+                                <span
+                                  style={{ writingMode: 'vertical-rl' }}
+                                  className={cn(
+                                    'relative z-10 text-[10px] sm:text-[11px] font-extrabold tracking-wide whitespace-nowrap',
+                                    isBlueTab ? 'text-white' : 'text-[#0F172A]'
+                                  )}
+                                >
+                                  {item.tabLabel}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* 3D Page-Turn Stage: Active Sheet + Its Own Attached Tab Flip Together as ONE Rigid Page */}
+                        <div
+                          style={{ perspective: '1400px' }}
+                          className="relative flex-1 h-full z-20 pointer-events-none"
+                        >
+                          <AnimatePresence initial={false} mode="popLayout">
+                            <motion.div
+                              key={cert.id}
+                              initial={{ rotateY: 0, opacity: 1, zIndex: 20 }}
+                              animate={{ rotateY: 0, opacity: 1, zIndex: 20 }}
+                              exit={{
+                                rotateY: -78,
+                                opacity: 0,
+                                zIndex: 30,
+                                transition: {
+                                  rotateY: {
+                                    duration: 0.45,
+                                    ease: [0.32, 0.72, 0, 1],
+                                  },
+                                  opacity: {
+                                    duration: 0.36,
+                                    delay: 0.08,
+                                    ease: 'easeOut',
+                                  },
+                                },
+                              }}
+                              style={{
+                                transformOrigin: 'left center',
+                                backfaceVisibility: 'hidden',
+                              }}
+                              className="absolute inset-0 flex items-stretch pointer-events-none"
+                            >
+                              {/* Rigid Paper Sheet Body */}
+                              <div
+                                style={{ backgroundColor: sheetBg }}
+                                className={cn(
+                                  'relative flex-1 min-w-0 h-full pl-8 sm:pl-9 pr-5 sm:pr-6 py-5 sm:py-6 flex flex-col justify-between overflow-hidden pointer-events-auto',
+                                  'rounded-l-[22px] rounded-br-[22px]',
+                                  activeIndex === 0
+                                    ? 'rounded-tr-none'
+                                    : 'rounded-tr-[22px]',
+                                  isBlueSheet
+                                    ? 'shadow-[6px_14px_28px_-12px_rgba(15,23,42,0.34)]'
+                                    : 'shadow-[6px_14px_28px_-12px_rgba(15,23,42,0.18)]'
+                                )}
+                              >
+                                {/* Deck Category Header + Counter */}
+                                <div className="flex items-center justify-between gap-2 mb-3">
+                                  <span
+                                    className={cn(
+                                      'text-[11px] font-bold tracking-wide uppercase',
+                                      isBlueSheet
+                                        ? 'text-white/75'
+                                        : 'text-[#1351AA]/80'
+                                    )}
+                                  >
+                                    {deck.label}
+                                  </span>
+                                  <span
+                                    className={cn(
+                                      'text-[11px] font-bold px-2 py-0.5 rounded-full',
+                                      isBlueSheet
+                                        ? 'bg-white/14 text-white'
+                                        : 'bg-[#1351AA]/10 text-[#1351AA]'
+                                    )}
+                                  >
+                                    {activeIndex + 1} / {tabCount}
+                                  </span>
+                                </div>
+
+                                <div className="flex flex-col flex-1 justify-between">
+                                  <div>
+                                    {/* Large Rounded Certificate Frame */}
+                                    <button
+                                      type="button"
+                                      onClick={() => setSelectedCert(cert)}
+                                      aria-label={`Preview sertifikat ${cert.title}`}
+                                      className={cn(
+                                        'group relative block w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-white p-2 mb-4 cursor-pointer transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1351AA]',
+                                        isBlueSheet
+                                          ? 'border border-white/25 shadow-sm'
+                                          : 'border border-[#0F172A]/10 shadow-2xs'
+                                      )}
+                                    >
+                                      <img
+                                        src={cert.image}
+                                        alt={cert.title}
+                                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300 select-none"
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
+                                      <div className="absolute inset-0 bg-[#0F172A]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1351AA] text-xs font-bold shadow-md">
+                                          <Eye size={14} />
+                                          Preview Certificate
+                                        </span>
+                                      </div>
+                                    </button>
+
+                                    {/* Bold Editorial Title + Issuer/Period */}
+                                    <div className="mb-2">
+                                      <h3
+                                        onClick={() => setSelectedCert(cert)}
+                                        className={cn(
+                                          'text-base sm:text-lg font-extrabold tracking-tight leading-snug line-clamp-2 min-h-[2.75rem] sm:min-h-[3.1rem] cursor-pointer hover:underline underline-offset-4',
+                                          isBlueSheet
+                                            ? 'text-white'
+                                            : 'text-[#1351AA]'
+                                        )}
+                                      >
+                                        {cert.title}
+                                      </h3>
+                                      <p
+                                        className={cn(
+                                          'text-xs sm:text-[13px] font-bold mt-1 truncate',
+                                          isBlueSheet
+                                            ? 'text-white/80'
+                                            : 'text-[#0F172A]/75'
+                                        )}
+                                      >
+                                        ({cert.issuer} · {cert.period})
+                                      </p>
+                                    </div>
+
+                                    {/* Clean Editorial Description */}
+                                    <p
+                                      className={cn(
+                                        'text-xs sm:text-[13px] leading-relaxed line-clamp-3 min-h-[3.6rem] sm:min-h-[3.9rem]',
+                                        isBlueSheet
+                                          ? 'text-white/85'
+                                          : 'text-[#0F172A]/75'
+                                      )}
+                                    >
+                                      {cert.description}
+                                    </p>
+                                  </div>
+
+                                  {/* Bottom Stepper & Preview CTA */}
+                                  <div
+                                    className={cn(
+                                      'pt-3.5 border-t flex items-center justify-between gap-2',
+                                      isBlueSheet
+                                        ? 'border-white/15'
+                                        : 'border-[#0F172A]/10'
+                                    )}
+                                  >
+                                    <div className="flex items-center gap-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() => stepDeck(-1)}
+                                        aria-label="Sertifikat sebelumnya"
+                                        className={cn(
+                                          'w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer',
+                                          isBlueSheet
+                                            ? 'bg-white/14 hover:bg-white/25 text-white'
+                                            : 'bg-[#1351AA]/10 hover:bg-[#1351AA]/20 text-[#1351AA]'
+                                        )}
+                                      >
+                                        <ChevronLeft size={14} />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => stepDeck(1)}
+                                        aria-label="Sertifikat berikutnya"
+                                        className={cn(
+                                          'w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer',
+                                          isBlueSheet
+                                            ? 'bg-white/14 hover:bg-white/25 text-white'
+                                            : 'bg-[#1351AA]/10 hover:bg-[#1351AA]/20 text-[#1351AA]'
+                                        )}
+                                      >
+                                        <ChevronRight size={14} />
+                                      </button>
+                                    </div>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => setSelectedCert(cert)}
+                                      className={cn(
+                                        'group/btn shrink-0 inline-flex items-center gap-1 text-xs font-bold transition-colors cursor-pointer',
+                                        isBlueSheet
+                                          ? 'text-white hover:text-[#FDE68A]'
+                                          : 'text-[#1351AA] hover:text-[#0E3B7C]'
+                                      )}
+                                    >
+                                      <span>Preview</span>
+                                      <ArrowRight
+                                        size={14}
+                                        className="transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                                      />
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Fused Active Tab — Physically Turns With This Page! */}
+                              <div className="relative w-9 sm:w-10 shrink-0 -ml-[2px] flex flex-col select-none pointer-events-none">
+                                {deck.items.map((item, idx) => {
+                                  const isThisTab = idx === activeIndex;
+                                  return (
+                                    <div
+                                      key={item.id}
+                                      className={cn(
+                                        'relative flex-1 w-full flex items-center justify-center',
+                                        idx > 0 && '-mt-2.5',
+                                        isThisTab ? 'opacity-100' : 'opacity-0'
+                                      )}
+                                    >
+                                      {isThisTab && (
+                                        <>
+                                          <svg
+                                            viewBox="0 0 40 96"
+                                            preserveAspectRatio="none"
+                                            className="absolute inset-0 w-full h-full"
+                                            aria-hidden="true"
+                                          >
+                                            <path
+                                              d={
+                                                idx === 0
+                                                  ? 'M0,0 L28,0 Q40,0 40,10 L40,78 Q40,86 32,89 L0,96 Z'
+                                                  : 'M0,0 L32,8 Q40,10 40,18 L40,78 Q40,86 32,89 L0,96 Z'
+                                              }
+                                              fill={sheetBg}
+                                            />
+                                          </svg>
+                                          <span
+                                            style={{ writingMode: 'vertical-rl' }}
+                                            className={cn(
+                                              'relative z-10 text-[10px] sm:text-[11px] font-extrabold tracking-wide whitespace-nowrap',
+                                              isBlueSheet
+                                                ? 'text-white'
+                                                : 'text-[#0F172A]'
+                                            )}
+                                          >
+                                            {item.tabLabel}
+                                          </span>
+                                        </>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          </AnimatePresence>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
 
             {/* Circuit cable dropping down from Education into timeline */}
             <div className="flex flex-col items-center justify-center my-6">
-              <div className="w-[2px] h-10 bg-linear-to-b from-primary/30 to-primary relative overflow-hidden">
-                <motion.div
-                  className="w-full h-5 bg-white"
-                  animate={{ y: [-8, 40] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
-                />
-              </div>
+              <div className="w-[2px] h-10 bg-linear-to-b from-primary/30 to-primary" />
               <div className="flex items-center gap-1.5 px-3 py-1 bg-primary text-white text-[10px] font-bold tracking-wider uppercase rounded-full shadow-xs">
                 <Layers size={12} />
                 <span>Interconnected Pipeline</span>
@@ -822,7 +1505,7 @@ export default function Experience() {
                       </div>
 
                       {/* Physical Circuit Cable Bridge with glowing pulse connecting this card to next card */}
-                      <CircuitBridge index={index} />
+                      <CircuitBridge />
                     </div>
                   );
                 })}
@@ -845,7 +1528,7 @@ export default function Experience() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setSelectedCert(null)}
-                  className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
+                  className="fixed inset-0 bg-black/75 cursor-pointer"
                 />
 
                 <motion.div
@@ -874,6 +1557,18 @@ export default function Experience() {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
+                      {selectedCert.verifyUrl && (
+                        <a
+                          href={selectedCert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#1351AA] hover:bg-[#0E3B7C] text-xs font-semibold text-white transition-colors"
+                          title="Verifikasi kredensial resmi di Coursera"
+                        >
+                          <ExternalLink size={14} />
+                          <span className="hidden sm:inline">Verify</span>
+                        </a>
+                      )}
                       <a
                         href={selectedCert.image}
                         target="_blank"
@@ -941,22 +1636,6 @@ export default function Experience() {
           </AnimatePresence>,
           document.body
         )}
-
-      <style>{`
-        @keyframes circuit-pulse-flow {
-          0% {
-            stroke-dashoffset: 48;
-          }
-          100% {
-            stroke-dashoffset: -48;
-          }
-        }
-        .circuit-pulse-beam {
-          stroke-dasharray: 14 34;
-          animation: circuit-pulse-flow 1.5s linear infinite;
-          will-change: stroke-dashoffset;
-        }
-      `}</style>
     </section>
   );
 }

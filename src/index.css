@@ -29,7 +29,7 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--color-offwhite);
     color: var(--color-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   button, input, textarea, select {
@@ -82,6 +82,15 @@
     color: var(--color-offwhite);
     transform: translateY(-2px);
     box-shadow: 0 10px 20px -10px var(--color-primary);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 

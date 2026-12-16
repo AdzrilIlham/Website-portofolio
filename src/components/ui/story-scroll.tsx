@@ -1,10 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { sectionScrollPositions } from '@/lib/scroll';
+import React, { useEffect, useRef } from 'react';
 
 function cx(...parts: Array<string | undefined | false | null>): string {
   return parts.filter(Boolean).join(' ');
@@ -32,17 +28,14 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
       id={id}
       data-flow-section
       aria-label={ariaLabel}
-      className={cx(
-        'relative min-h-screen w-full overflow-hidden',
-        className
-      )}
+      className={cx('relative min-h-screen w-full overflow-x-clip', className)}
     >
       <div
         data-flow-inner
         className={cx(
-          'flow-art-container relative flex min-h-screen w-full flex-col justify-between overflow-hidden',
-          !isFirstSection && 'rounded-t-[2rem] sm:rounded-t-[2.75rem] md:rounded-t-[3.5rem]',
-          'will-change-transform',
+          'flow-art-container relative flex min-h-screen w-full flex-col justify-between overflow-x-clip',
+          !isFirstSection &&
+            'rounded-t-[2rem] sm:rounded-t-[2.75rem] md:rounded-t-[3.5rem] shadow-[0_-14px_40px_rgba(7,26,64,0.16)]',
         )}
         style={style}
       >
@@ -58,112 +51,66 @@ export interface FlowArtProps {
   'aria-label'?: string;
 }
 
-const childCount = (children: React.ReactNode) => React.Children.count(children);
-
 export const FlowArt: React.FC<FlowArtProps> = ({
   children,
   className,
   'aria-label': ariaLabel = 'Story scroll',
 }) => {
-  const containerRef = useRef<HTMLElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
 
-  useGSAP(
-    () => {
-      if (!containerRef.current || reducedMotion) return;
-
+    const updateStickyOffsets = () => {
       const sections = Array.from(
-        containerRef.current.querySelectorAll<HTMLElement>('[data-flow-section]'),
+        main.querySelectorAll<HTMLElement>(':scope > [data-flow-section]'),
       );
-      if (sections.length === 0) return;
-
-      const triggers: ScrollTrigger[] = [];
-      const sectionTriggers = new Map<string, ScrollTrigger>();
+      const vh = window.innerHeight;
+      const reduced = mq.matches;
 
       sections.forEach((section, i) => {
-        gsap.set(section, { zIndex: i + 1 });
+        section.style.zIndex = String(i + 1);
+        const isLast = i === sections.length - 1;
 
-        const inner = section.querySelector<HTMLElement>('.flow-art-container');
-        if (!inner) return;
-
-        // Ensure 0 degrees straight/flat alignment at all times (no tilt on scroll)
-        gsap.set(inner, { rotation: 0, transformOrigin: 'center center' });
-
-        if (i > 0) {
-          const trigger = ScrollTrigger.create({
-            trigger: section,
-            start: 'top bottom',
-            end: 'top 14%',
-            scrub: 0.6,
-          });
-          triggers.push(trigger);
-          if (section.id) {
-            sectionTriggers.set(section.id, trigger);
-          }
+        if (reduced || isLast) {
+          section.style.position = 'relative';
+          section.style.top = '';
+          return;
         }
 
-        if (i < sections.length - 1) {
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: section,
-              start: 'bottom bottom',
-              end: 'bottom top',
-              pin: true,
-              pinSpacing: false,
-              anticipatePin: 1,
-            }),
-          );
-        }
+        // Native GPU sticky: short sections stick at top: 0;
+        // tall sections scroll naturally until their bottom hits viewport bottom,
+        // then stick while the next rounded-top section slides smoothly over them!
+        const stickyTop = Math.min(0, Math.round(vh - section.offsetHeight));
+        section.style.position = 'sticky';
+        section.style.top = `${stickyTop}px`;
       });
+    };
 
-      const updatePositions = () => {
-        sections.forEach((section, i) => {
-          const id = section.id;
-          if (!id) return;
-          if (i === 0) {
-            sectionScrollPositions.set(id, 0);
-          } else {
-            const st = sectionTriggers.get(id);
-            if (st && typeof st.end === 'number') {
-              sectionScrollPositions.set(id, Math.round(st.end));
-            } else {
-              const rect = section.getBoundingClientRect();
-              sectionScrollPositions.set(id, Math.round(rect.top + window.scrollY));
-            }
-          }
-        });
-      };
+    updateStickyOffsets();
 
-      ScrollTrigger.addEventListener('refresh', updatePositions);
+    const ro = new ResizeObserver(updateStickyOffsets);
+    const sections = main.querySelectorAll<HTMLElement>(':scope > [data-flow-section]');
+    sections.forEach((s) => ro.observe(s));
 
-      // Give browser time to settle DOM layout before refreshing ScrollTrigger
-      const refreshTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-        updatePositions();
-      }, 200);
+    window.addEventListener('resize', updateStickyOffsets, { passive: true });
+    mq.addEventListener('change', updateStickyOffsets);
 
-      return () => {
-        clearTimeout(refreshTimer);
-        ScrollTrigger.removeEventListener('refresh', updatePositions);
-        triggers.forEach((t) => t.kill());
-      };
-    },
-    { scope: containerRef, dependencies: [childCount(children), reducedMotion] },
-  );
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateStickyOffsets);
+      mq.removeEventListener('change', updateStickyOffsets);
+    };
+  }, [children]);
 
   return (
     <main
-      ref={containerRef}
+      ref={mainRef}
       aria-label={ariaLabel}
-      className={cx('w-full overflow-x-hidden', className)}
+      className={cx('relative w-full overflow-x-clip', className)}
     >
       {children}
     </main>
